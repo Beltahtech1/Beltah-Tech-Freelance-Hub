@@ -383,3 +383,14 @@ input,select,textarea{font:inherit}
 .copy-status{transition:opacity .18s ease}
 .opportunity-grid .opportunity-card a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.trust-paybar{display:none!important}.mobile-action-bar{display:grid!important}}
+
+/* Nairobi city photo hero + four-second service discovery */
+.hero-scene{position:relative;isolation:isolate;overflow:hidden;min-height:440px;background:#07152F}
+.hero-city-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;filter:saturate(.92) contrast(1.04)}
+.scene-photo-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,9,26,.12),rgba(4,9,26,.78)),linear-gradient(90deg,rgba(4,9,26,.34),transparent 75%)}
+.hero-scene svg{display:none}.hero-scene .scene-copy{color:#D9E8FF}.hero-scene .scene-script{color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.5)}.hero-scene .scene-location{color:#F4F7FF}.hero-scene .scene-location a{color:#FACC15;text-decoration:underline}
+.service-rotation-note{display:flex;align-items:center;gap:9px;margin:0 0 15px;color:#A9B9D8;font-size:12px}.rotation-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 5px rgba(34,197,94,.12)}
+.service-tile{position:relative;overflow:hidden}.service-tile.spotlight{border-color:#FACC15;box-shadow:0 0 0 1px rgba(250,204,21,.28),0 12px 30px rgba(29,116,245,.16);background:linear-gradient(135deg,rgba(29,116,245,.2),rgba(11,28,68,.82))}.service-tile.spotlight em{color:#FACC15}
+.category-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 18px}.category-pager .btn{min-height:46px}
+@media(max-width:600px){.hero-scene{min-height:320px}.category-pager{display:grid;grid-template-columns:1fr}.category-pager .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.service-tile.spotlight{box-shadow:none}}
