@@ -136,6 +136,7 @@ html[data-theme="light"] .gov-options button{background:#edf5ff;color:#17304e;bo
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('.service-tile').forEach(btn=>btn.addEventListener('click',()=>{window.location.href='services.html?category='+encodeURIComponent(btn.dataset.service)}));
 
 let cityFrame=false;window.addEventListener('scroll',()=>{if(cityFrame)return;cityFrame=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--city-shift',Math.min(window.scrollY*.075,180)+'px');cityFrame=false})},{passive:true});
 document.querySelectorAll('.sectionhead,.card,.channel,.panel,.step,.faq details,.contactpanel,.form').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*65+'ms'});
