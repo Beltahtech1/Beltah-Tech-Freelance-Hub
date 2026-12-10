@@ -375,3 +375,11 @@ input,select,textarea{font:inherit}
  .reveal,.reveal.visible{opacity:1;transform:none;transition:none}
  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+.expand-toggle[hidden]{display:none!important}
+.till-copy{appearance:none;border:0;background:transparent;color:#FACC15;font:900 28px "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;cursor:pointer}
+.till-inline.till-copy{font-size:19px}
+.till-copy:focus-visible,.mobile-action-bar button:focus-visible,.mobile-action-bar a:focus-visible{outline:2px solid #FACC15;outline-offset:3px}
+.copy-status{transition:opacity .18s ease}
+.opportunity-grid .opportunity-card a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.trust-paybar{display:none!important}.mobile-action-bar{display:grid!important}}
