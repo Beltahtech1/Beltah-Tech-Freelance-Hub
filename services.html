@@ -1,72 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F8F7F4"><title>Service Menu | Beltah Tech</title><link rel="icon" href="/assets/beltah-tech-logo.svg"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>/* BELTAH EDITORIAL SYSTEM */
-:root{--bg:#F8F7F4;--panel:#FFFFFF;--line:rgba(17,18,20,.1);--text:#111214;--muted:#5A5E66;--green:#1B4332;--blue:#1B4332;color-scheme:light}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F8F7F4"><title>Service Menu | Beltah Tech</title><link rel="icon" href="/assets/beltah-tech-logo.svg"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+/* BELTAH OBSIDIAN EDITORIAL SYSTEM */
+:root{--bg:#0B0C0E;--panel:#121417;--line:rgba(255,255,255,.08);--text:#F3F4F6;--muted:#8A909E;--accent:#C6A87C;--green:#C6A87C;--blue:#C6A87C;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:82px;background:var(--bg)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.65 Inter,Arial,sans-serif;letter-spacing:-.01em}
 body:before{display:none!important;content:none!important}
 .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
-.top{position:sticky;top:0;z-index:5;background:rgba(248,247,244,.96);border-bottom:1px solid var(--line);backdrop-filter:none}
+.top{position:sticky;top:0;z-index:5;background:#0B0C0E;border-bottom:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.025);backdrop-filter:none}
 .nav{height:70px}
-.logo{width:180px;max-height:44px}
-.btn{border:1px solid var(--green);border-radius:7px;padding:10px 15px;background:var(--green);color:#fff;font:700 12px Inter,Arial,sans-serif;box-shadow:none;transition:background 150ms cubic-bezier(.2,0,0,1),border-color 150ms cubic-bezier(.2,0,0,1)}
-.btn:hover{transform:none;background:#153629;border-color:#153629;box-shadow:none}
-.btn.secondary,.btn.blue{background:#fff;color:var(--text);border-color:var(--line)}
-.btn.secondary:hover,.btn.blue:hover{background:#F1F0EC;color:var(--text);border-color:rgba(17,18,20,.22)}
+.logo{width:180px;max-height:44px;filter:grayscale(1) brightness(0) invert(1)}
+.btn{border:1px solid var(--accent);border-radius:7px;padding:10px 15px;background:var(--accent);color:#17130d;font:700 12px Inter,Arial,sans-serif;box-shadow:none;transition:background 150ms cubic-bezier(.2,0,0,1),border-color 150ms cubic-bezier(.2,0,0,1)}
+.btn:hover{transform:none;background:#D3B991;border-color:#D3B991;box-shadow:none}
+.btn.secondary,.btn.blue{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.secondary:hover,.btn.blue:hover{background:var(--surface2);color:var(--text);border-color:rgba(255,255,255,.18)}
 .hero{padding:58px 0 42px}
-.eyebrow{color:var(--green);font-size:10px;letter-spacing:.14em;font-weight:700}
+.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.14em;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 h1,h2,h3,h4,h5{font-family:Fraunces,Georgia,serif;letter-spacing:-.035em;color:var(--text)}
 .hero h1{font-size:clamp(40px,5vw,58px);line-height:1.04;font-weight:600;margin:10px 0}
 .hero p{color:var(--muted);max-width:760px}
 .layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start;padding-bottom:72px}
-.side,.content,.box{background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:none}
+.side,.content,.box{background:var(--panel);border:1px solid var(--line);border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 .side{padding:9px;position:sticky;top:84px}
 .side button{display:block;width:100%;text-align:left;padding:11px 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font:600 11px Inter,Arial,sans-serif;cursor:pointer;margin:2px 0;transition:background 150ms cubic-bezier(.2,0,0,1),color 150ms cubic-bezier(.2,0,0,1)}
-.side button:hover,.side button.active{color:var(--green);background:#F1F0EC;border-color:var(--line)}
+.side button:hover,.side button.active{color:var(--accent);background:#181B20;border-color:var(--line)}
 .content{padding:clamp(18px,3vw,28px);min-height:500px}
 .content h2{font-size:clamp(26px,3vw,36px);font-weight:600;margin:5px 0 8px}
 .muted{color:var(--muted)}
 .cards{display:grid;grid-template-columns:1fr;gap:0;margin:20px 0;border-top:1px solid var(--line)}
-.service{display:grid;grid-template-columns:minmax(165px,.8fr) minmax(180px,1.3fr) auto;align-items:center;gap:12px;padding:15px 3px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.service{display:grid;grid-template-columns:minmax(165px,.8fr) minmax(180px,1.3fr) auto;align-items:center;gap:12px;padding:15px 3px;border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;background:transparent;box-shadow:none}
 .service h3{font-size:18px;margin:0}
 .service p{font-size:11px;color:var(--muted);margin:0}
 .service .actions{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
 .service .btn{font-size:10px;padding:8px 10px}
-.tag{font-size:9px;color:var(--green);font-weight:700;letter-spacing:.1em}
+.tag{font-size:9px;color:var(--accent);font-weight:700;letter-spacing:.1em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .box{padding:18px;margin:15px 0}
 .box h3{font-size:20px;margin:0 0 8px}
 .box ul{color:var(--muted)}
 .box li{margin:5px 0}
 .formgrid{gap:12px}
 .field label{font-size:11px;color:var(--muted);font-weight:700}
-.field input,.field textarea,.field select{padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text);font:13px Inter,Arial,sans-serif}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(27,67,50,.08)}
+.field input,.field textarea,.field select{padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#0E1013;color:var(--text);font:13px Inter,Arial,sans-serif}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(198,168,124,.10)}
 .choice{gap:8px}
-.choice label{padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#F8F7F4;color:var(--text);font-size:11px}
-.choice input{accent-color:var(--green)}
+.choice label{padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#0E1013;color:var(--text);font-size:11px}
+.choice input{accent-color:var(--accent)}
 .hidden{display:none!important}
 .links{gap:9px}
-.links a,.gov-links a{color:var(--green);font-size:11px;font-weight:700}
-.note{padding:11px;border:1px solid var(--line);border-radius:6px;background:#F1F0EC;color:var(--muted);font-size:11px}
+.links a,.gov-links a{color:var(--accent);font-size:11px;font-weight:700}
+.note{padding:11px;border:1px solid var(--line);border-radius:6px;background:#181B20;color:var(--muted);font-size:11px}
 .footer{padding:22px 0 35px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
-.service-detail,.detail-block,.bundle-option{border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:none}
+.service-detail,.detail-block,.bundle-option{border:1px solid var(--line);border-radius:6px;background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
 .service-detail{padding:22px;margin-top:18px}
 .detail-top h3{font-size:26px}
 .detail-top p,.detail-block ul,.detail-notes p,.detail-footer small,.bundle-area>p,.bundle-option span{color:var(--muted)}
-.detail-block{padding:16px;background:#F8F7F4}
-.detail-block h4,.bundle-group h5{color:var(--green)}
+.detail-block{padding:16px;background:#0E1013}
+.detail-block h4,.bundle-group h5{color:var(--accent)}
 .detail-footer{border-color:var(--line)}
-.detail-footer strong,.bundle-option b{color:var(--green);font-variant-numeric:tabular-nums}
+.detail-footer strong,.bundle-option b{color:var(--accent);font-variant-numeric:tabular-nums}
 .detail-actions .btn{width:auto}
 .bundle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bundle-option{padding:11px;background:#F8F7F4;color:var(--text);transition:background 150ms cubic-bezier(.2,0,0,1)}
-.bundle-option:hover,.bundle-option.selected{transform:none;border-color:var(--green);box-shadow:none;background:#F1F0EC}
+.bundle-option{padding:11px;background:#0E1013;color:var(--text);transition:background 150ms cubic-bezier(.2,0,0,1)}
+.bundle-option:hover,.bundle-option.selected{transform:none;border-color:var(--accent);box-shadow:none;background:#181B20}
 .gov-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.gov-options button{padding:10px;border:1px solid var(--line);border-radius:6px;background:#F8F7F4;color:var(--text);font:600 11px Inter,Arial,sans-serif}
-.gov-options button:hover,.gov-options button.active{border-color:var(--green);color:var(--green);background:#F1F0EC}
+.gov-options button{padding:10px;border:1px solid var(--line);border-radius:6px;background:#0E1013;color:var(--text);font:600 11px Inter,Arial,sans-serif}
+.gov-options button:hover,.gov-options button.active{border-color:var(--accent);color:var(--accent);background:#181B20}
 .gov-checklist p{color:var(--muted)}
+input::placeholder,textarea::placeholder{color:#646B78}
+select option{background:#121417;color:#F3F4F6}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px}.side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.side button{font-size:10px;padding:9px}.service{grid-template-columns:minmax(0,1fr) auto}.service .tag{grid-column:1/-1}.service h3{grid-column:1}.service p{grid-column:1}.service .actions{grid-column:1/-1;margin-top:5px}.content{padding:16px}.hero{padding-top:36px}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.service{grid-template-columns:1fr;gap:5px;padding:13px 2px}.service .tag,.service h3,.service p,.service .actions{grid-column:1}.service .actions{margin-top:4px}.service .actions .btn{flex:1}.detail-columns{grid-template-columns:1fr}.detail-footer{align-items:flex-start;flex-direction:column}.detail-actions{width:100%}.detail-actions .btn{flex:1}.bundle-grid{grid-template-columns:1fr 1fr}.gov-options{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </style></head><body><header class="top"><div class="wrap nav"><a href="index.html"><img class="logo" src="/assets/beltah-tech-logo.svg" alt="Beltah Tech"></a><a class="btn secondary" href="index.html">← Back to home</a></div></header>
 <main class="wrap"><div class="hero"><div class="eyebrow">BELTAH TECH • SERVICE CENTRE</div><h1>Find the service you need.</h1><p>Choose a category, review what is included and what you need to provide, then send your request through WhatsApp or email. We confirm availability, scope and price before work begins.</p></div>
 <div class="layout"><aside class="side" id="categories"><button data-cat="remote">🌍 Remote work & AI</button><button data-cat="government">🏛️ Government services</button><button data-cat="cv">📄 CV & job applications</button><button data-cat="coding">⌨️ Programming & tech</button><button data-cat="documents">📝 Documents & transcription</button><button data-cat="web">💻 Web development</button><button data-cat="design">🎨 Graphic design</button><button data-cat="whatsapp">💬 WhatsApp Business</button><button data-cat="bot">🤖 WhatsApp bots</button><button data-cat="proxy">🛡️ Proxies & VPN guidance</button><button data-cat="bundles">📶 Data, minutes & SMS</button><button data-cat="business">📈 Business & promotions</button></aside>
