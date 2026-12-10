@@ -184,3 +184,39 @@ footer{padding:26px 0;border-top:1px solid rgba(135,185,255,.18);background:#040
  html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* Service-directory companion layouts */
+.wrap>.hero{display:block;max-width:920px;padding:54px 0 34px}
+.top .nav{height:74px}
+.side,.content,.box{border:1px solid rgba(56,189,248,.25);border-radius:16px;background:rgba(11,28,68,.78);box-shadow:inset 0 1px rgba(255,255,255,.04),0 16px 40px rgba(0,0,0,.12)}
+.side{padding:10px;top:92px}
+.side button{padding:11px 12px;border:1px solid transparent;border-radius:10px;color:#C3D2EC;font:700 11px Inter,Arial,sans-serif}
+.side button:hover,.side button.active{background:rgba(29,116,245,.2);border-color:rgba(56,189,248,.3);color:#fff}
+.content{padding:clamp(18px,3vw,30px);min-height:500px}
+.content h2{font-family:Inter,system-ui,sans-serif;font-size:clamp(26px,3vw,38px);font-weight:900}
+.cards{border-color:rgba(135,185,255,.2)}
+.service{grid-template-columns:minmax(150px,.8fr) minmax(180px,1.25fr) auto;gap:14px;padding:17px 8px;border-bottom:1px solid rgba(135,185,255,.16)}
+.service h3{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:850}
+.service p{color:#B5C5E1;font-size:11px}
+.service .btn{font-size:10px;padding:9px 12px}
+.tag{color:#8FC4FF}
+.box{padding:20px}
+.box h3{font-family:Inter,system-ui,sans-serif;font-weight:850}
+.box ul{color:#B5C5E1}
+.field label{color:#C2D1EA}
+.field input,.field textarea,.field select{border:1px solid rgba(135,185,255,.28);border-radius:10px;background:rgba(4,9,26,.62);color:#F4F7FF}
+.choice label{border:1px solid rgba(135,185,255,.24);border-radius:10px;background:rgba(4,9,26,.5);color:#E8F0FF}
+.choice input{accent-color:#22C55E}
+.links a,.gov-links a{color:#8FC4FF}
+.detail-top h3,.detail-block h4,.bundle-group h5{color:#8FC4FF}
+.service-detail,.detail-block,.bundle-option{border:1px solid rgba(56,189,248,.25);border-radius:14px;background:rgba(11,28,68,.72)}
+.detail-block{background:rgba(4,9,26,.55)}
+.bundle-option{background:rgba(4,9,26,.55);color:#F4F7FF}
+.bundle-option:hover,.bundle-option.selected{border-color:#1D74F5;background:rgba(29,116,245,.18);box-shadow:0 0 20px rgba(29,116,245,.12)}
+.detail-footer{border-color:rgba(135,185,255,.2)}
+.detail-footer strong,.bundle-option b{color:#FACC15}
+.gov-options button{border:1px solid rgba(135,185,255,.25);border-radius:10px;background:rgba(4,9,26,.55);color:#EAF2FF}
+.gov-options button:hover,.gov-options button.active{border-color:#1D74F5;background:rgba(29,116,245,.16);color:#fff}
+.note{background:rgba(250,204,21,.07);border-color:rgba(250,204,21,.28);color:#E5D9AF}
+.footer{border-top:1px solid rgba(135,185,255,.18);color:#AFC1E0}
+@media(max-width:760px){.wrap>.hero{padding:38px 0 24px}.side{top:auto}.service{grid-template-columns:1fr;gap:6px}.service .actions{margin-top:5px}.service .actions .btn{flex:1}}
