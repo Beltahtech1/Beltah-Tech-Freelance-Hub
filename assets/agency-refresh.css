@@ -687,3 +687,127 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .reveal,.reveal.visible{opacity:1!important;transform:none!important;transition:none!important}
  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+
+/* BELTAH TECH — RELAYOX-INSPIRED LIGHT SAAS OVERRIDE */
+:root{
+  color-scheme:light!important;
+  --bg:#FAFAFA;--surface:#FFFFFF;--surface2:#F6F7F8;--line:#E5E7EB;
+  --text:#111318;--muted:#525866;--accent:#F04422;--accent-hover:#D93818;
+  --bt-ink:#111318;--bt-text:#111318;--bt-muted:#525866;--bt-line:#E5E7EB;
+}
+html,body{background:#FAFAFA!important;color:#111318!important;color-scheme:light!important}
+body{font-family:Inter,Arial,sans-serif!important;font-size:15px!important;line-height:1.65!important;letter-spacing:-.01em!important}
+body:before,body:after{display:none!important}
+h1,h2,h3,h4,h5,.brand,.sectionhead h2,.content h2,.hero h1{
+  font-family:"Plus Jakarta Sans",Inter,Arial,sans-serif!important;
+  color:#111318!important;letter-spacing:-.035em!important;
+}
+h1{font-weight:800!important}
+h1 span,.gradient-words{background:none!important;color:#F04422!important;-webkit-text-fill-color:#F04422!important}
+p,li,.muted,.hero-copy>p,.hero p,.sectionhead p,.card p,.channel p,.panel p,.panel li,.step p,.faq p{
+  color:#525866!important
+}
+a{color:inherit}
+.topline{background:#FFFFFF!important;color:#525866!important;border-bottom:1px solid #E5E7EB!important}
+.topline a{color:#111318!important}
+header,.top{
+  position:sticky!important;top:0!important;z-index:50!important;
+  background:rgba(255,255,255,.92)!important;border:0!important;
+  border-bottom:1px solid rgba(229,231,235,.9)!important;
+  box-shadow:none!important;backdrop-filter:blur(14px)!important
+}
+.nav{min-height:70px!important}
+.brand,.brand-label strong{color:#111318!important}
+.brand-wordmark,.logo{filter:none!important}
+.brand-label small{color:#525866!important}
+.navlinks{color:#525866!important}
+.navlinks a{color:#525866!important}
+.navlinks a:hover,.navlinks a.active{background:#FFF1ED!important;color:#D93818!important}
+.btn{
+  border:1px solid #F04422!important;border-radius:9px!important;
+  background:#F04422!important;color:#FFFFFF!important;
+  box-shadow:none!important;font-weight:750!important;
+  transition:background 150ms ease,border-color 150ms ease,transform 150ms ease!important
+}
+.btn:hover{background:#D93818!important;border-color:#D93818!important;color:#FFFFFF!important;transform:translateY(-1px)!important;box-shadow:none!important}
+.btn.outline,.btn.secondary,.btn.blue{background:#FFFFFF!important;color:#111318!important;border-color:#D1D5DB!important;box-shadow:none!important}
+.btn.outline:hover,.btn.secondary:hover,.btn.blue:hover{background:#F6F7F8!important;border-color:#F04422!important;color:#D93818!important}
+.menu{background:#FFFFFF!important;color:#111318!important;border:1px solid #E5E7EB!important}
+.hero{background:transparent!important}
+.kicker,.eyebrow,.tag{color:#D93818!important;text-shadow:none!important}
+.kicker:before{background:#F04422!important;box-shadow:none!important}
+.hero .hero-badge{background:#FFF1ED!important;border:1px solid #FFD7CC!important;color:#B83217!important}
+.hero-scene,.visual{
+  background:#FFFFFF!important;border:1px solid #E5E7EB!important;border-radius:16px!important;
+  box-shadow:0 4px 20px rgba(17,19,24,.04)!important;color:#111318!important
+}
+.hero-scene:before{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(17,19,24,.16))!important}
+.visualhead,.visual>p{color:#525866!important}
+.visual h3{color:#111318!important}
+.available,.price,.till,.quick b,.quick strong{color:#D93818!important}
+.quick{border-color:#E5E7EB!important;color:#525866!important}
+section{background:transparent!important}
+.band{background:#FFFFFF!important;border-block:1px solid #E5E7EB!important}
+.sectionhead h2,.sectionhead h3{color:#111318!important}
+.grid,.service-picker,.cards{border-color:#E5E7EB!important}
+.card,.service,.service-tile,.ribbon-item,.channel,.panel,.step,.faq details,.contactpanel,.form,.tool-card,.platform-card{
+  background:#FFFFFF!important;color:#111318!important;border:1px solid #E5E7EB!important;
+  border-radius:12px!important;box-shadow:0 4px 20px rgba(17,19,24,.04)!important
+}
+.card:hover,.service:hover,.service-tile:hover,.ribbon-item:hover,.channel:hover,.tool-card:hover,.platform-card:hover{
+  border-color:#F7B6A6!important;transform:translateY(-2px)!important;
+  box-shadow:0 7px 24px rgba(17,19,24,.06)!important
+}
+.card h3,.service h3,.service-tile h3,.channel h3,.panel h3,.step h3,.faq summary,.tool-card h3,.platform-card h3{
+  color:#111318!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important
+}
+.card>a,.channel-link,.links a,.gov-links a,.service a:not(.btn){color:#D93818!important}
+.miniicon,.icon{background:#FFF1ED!important;color:#D93818!important;border:1px solid #FFD7CC!important;box-shadow:none!important}
+.side,.content,.box,.service-detail,.detail-block,.bundle-option{
+  background:#FFFFFF!important;color:#111318!important;border:1px solid #E5E7EB!important;
+  border-radius:12px!important;box-shadow:0 4px 20px rgba(17,19,24,.04)!important
+}
+.side button{color:#525866!important}
+.side button:hover,.side button.active,.bundle-option:hover,.bundle-option.selected{
+  background:#FFF1ED!important;color:#D93818!important;border-color:#F7B6A6!important
+}
+.field label{color:#525866!important}
+.field input,.field textarea,.field select,input,textarea,select{
+  background:#FFFFFF!important;color:#111318!important;border:1px solid #D1D5DB!important;border-radius:8px!important
+}
+.field input:focus,.field textarea:focus,.field select:focus,input:focus,textarea:focus,select:focus{
+  border-color:#F04422!important;box-shadow:0 0 0 3px rgba(240,68,34,.10)!important;outline:none!important
+}
+.choice label{background:#FFFFFF!important;color:#111318!important;border:1px solid #E5E7EB!important}
+.choice input{accent-color:#F04422!important}
+.note,.disclaimer,.notice-strip{background:#FFF8F6!important;color:#525866!important;border:1px solid #FAD8D0!important;border-radius:9px!important}
+.footer{background:#FFFFFF!important;color:#525866!important;border-top:1px solid #E5E7EB!important}
+.footer a{color:#111318!important}
+.till,.price,.meta,.step-number,.stepno{font-variant-numeric:tabular-nums!important}
+[data-copy-till],.copy-till{min-height:44px!important}
+.mobile-actions,.mobile-action-bar,.bottom-actions{
+  background:rgba(255,255,255,.96)!important;border-top:1px solid #E5E7EB!important;
+  box-shadow:0 -4px 20px rgba(17,19,24,.05)!important;backdrop-filter:blur(12px)!important
+}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity 350ms cubic-bezier(.22,1,.36,1),transform 350ms cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+button,a,input,select,textarea{scroll-margin-top:90px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(240,68,34,.35)!important;outline-offset:3px!important
+}
+@media(max-width:767px){
+  .container,.wrap{width:min(100% - 32px,1180px)!important}
+  .nav{min-height:64px!important}
+  .navlinks{background:#FFFFFF!important;border:1px solid #E5E7EB!important;box-shadow:0 12px 28px rgba(17,19,24,.08)!important}
+  .hero{padding:52px 0 42px!important;grid-template-columns:1fr!important;gap:28px!important}
+  section{padding:62px 0!important}
+  .card,.service{grid-template-columns:1fr!important;gap:10px!important}
+  .mobile-actions,.mobile-action-bar,.bottom-actions{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
