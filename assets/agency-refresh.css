@@ -1345,3 +1345,11 @@ img,svg,video,canvas{max-width:100%}
 #view-overview .process-grid h3{
   font-weight:750!important;
 }
+
+
+/* Full Beltah Tech Freelance Hub logo in the primary header */
+.app-header .brand:before{display:none!important;content:none!important}
+.app-header .brand-logo-full{display:block!important;width:180px!important;height:auto!important;max-width:100%!important;max-height:48px!important;object-fit:contain!important;filter:none!important}
+.app-header .brand{gap:0!important}
+@media(max-width:760px){.app-header .brand-logo-full{width:164px!important;max-height:43px!important}}
+@media(max-width:390px){.app-header .brand-logo-full{width:148px!important;max-height:40px!important}}
