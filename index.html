@@ -210,7 +210,30 @@ select option{background:#121417;color:#F3F4F6}
 </div></main>
 <div class="workspace-view" id="view-project" role="tabpanel" aria-labelledby="tab-project" tabindex="0"><section class="project-page"><div class="project-shell"><div class="project-intro"><span class="request-eyebrow">START A PROJECT</span><h2>Get a clear next step.</h2><p>Share your contact details and any extra notes so we can follow up.</p></div><div class="hero-request-card"><div class="request-card-head"><span class="request-eyebrow">START A PROJECT</span><h2>Get a clear next step.</h2><p>Share your contact details and any extra notes so we can follow up.</p></div>
 <form class="form" id="bookingForm"><div class="selected-service-summary" id="projectServiceSummary" aria-live="polite"><span class="summary-label">SELECTED SERVICE</span><strong id="projectSelectedService">General service enquiry</strong><span id="projectSelectedCategory">General enquiry</span></div><div class="formgrid"><div class="field"><label for="name">Full Name *</label><input id="name" name="name" required autocomplete="name" placeholder="Your full name"></div><div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+254..."></div><div class="field full"><label for="details">Additional Details</label><textarea id="details" name="details" rows="4" placeholder="Share extra notes, requirements, deadlines or context (optional)."></textarea></div></div><button class="btn enquiry-submit" type="submit"><span>Send request on WhatsApp</span><span class="button-arrow" aria-hidden="true">→</span></button><p class="formnote">WhatsApp opens a prepared request. Your message is sent only when you press Send in WhatsApp.</p></form></div></div></div></section></div>
-<footer><div class="container footerrow"><div><a class="brand" href="#home" aria-label="Beltah Tech home"><img class="brand-wordmark" src="/assets/beltah-tech-logo.svg" alt="Beltah Tech"></a><p>Professional digital support, freelance guidance and creative solutions.</p></div><div><p> <span id="year"></span> Beltah Tech. Independent service provider.</p></div></div></footer>
+<footer class="site-footer">
+ <div class="footer-main">
+  <section class="footer-column footer-brand" aria-label="Beltah Tech information">
+   <a class="footer-brand-lockup" href="#home" aria-label="Beltah Tech home"><img src="/assets/beltah-tech-logo.svg" alt="Beltah Tech logo"><span>Beltah Tech</span></a>
+   <p>Digital services, practical technology and remote-work support.</p>
+   <p class="footer-location">Nairobi, Kenya (EAT / UTC+3)</p>
+  </section>
+  <nav class="footer-column footer-navigation" aria-label="Footer navigation">
+   <h2>Navigation</h2>
+   <button type="button" data-footer-view="overview">Overview</button>
+   <button type="button" data-footer-view="services">Services</button>
+   <button type="button" data-footer-view="work">Work &amp; Toolkit</button>
+   <button type="button" data-footer-view="contact">FAQ &amp; Contact</button>
+   <button type="button" data-footer-view="project">Start a Project</button>
+  </nav>
+  <section class="footer-column footer-payment" aria-label="Payments and contact">
+   <h2>Payments &amp; Contact</h2>
+   <span class="footer-small-label">M-Pesa Till Number</span>
+   <button class="footer-till" type="button" data-copy-till aria-label="Copy M-Pesa Till number 7968544"><span class="till-number">7968544</span><span class="copy-status" aria-live="polite"></span><span class="copy-hint">Click to copy</span></button>
+   <a class="footer-whatsapp" href="https://wa.me/254114141192?text=Hello%20Beltah%20Tech%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+  </section>
+ </div>
+ <div class="footer-bottom"><p>© <span id="year"></span> Beltah Tech. Independent service provider.</p><p>Beltah Tech operates independently and is not affiliated with government agencies or third-party platforms.</p></div>
+</footer>
 <a class="floatwa" href="https://wa.me/254114141192?text=Hello%20Beltah%20Tech%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener">WhatsApp </a><div class="mobile-action-bar" aria-label="Quick contact actions"><a href="https://wa.me/254114141192?text=Hello%20Beltah%20Tech%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener">WhatsApp Us</a></div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -282,6 +305,7 @@ addContactBrandMarks();
 const menu=document.getElementById('menu'),nav=document.getElementById('workspaceTabs');
 if(menu&&nav){menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened))})}
 function switchWorkspace(name){document.querySelectorAll('.workspace-view').forEach(v=>{const active=v.id==='view-'+name;v.classList.toggle('is-active',active);v.hidden=!active});document.querySelectorAll('#workspaceTabs [role="tab"]').forEach((t,index)=>{const active=t.dataset.view===name;t.setAttribute('aria-selected',String(active));t.classList.toggle('active',active);if(active)nav?.style.setProperty('--active-tab-index',index)});nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(name==='services')document.getElementById('view-services')?.focus({preventScroll:true});}
+document.querySelectorAll('[data-footer-view]').forEach(link=>link.addEventListener('click',()=>{switchWorkspace(link.dataset.footerView);document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'})}));
 document.querySelectorAll('#workspaceTabs [data-view]').forEach((tab,index,all)=>{tab.addEventListener('click',()=>switchWorkspace(tab.dataset.view));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(index+(e.key==='ArrowRight'?1:all.length-1))%all.length;all[next].focus();all[next].click()}})});
 document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();switchWorkspace(link.dataset.viewLink)}));
 document.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',()=>switchWorkspace('project')));
