@@ -1055,3 +1055,10 @@ body:has(.app-header)>.topline{display:none!important}
 @media(hover:hover) and (pointer:fine){#view-overview .hero-copy:before{transition:filter .3s ease}#view-overview .hero-copy:hover:before{filter:saturate(.92) contrast(1.1)}}
 @media(max-width:760px){#view-overview .hero-copy{padding:23px 18px 22px;border-radius:17px}#view-overview .hero-copy .typing-capability{max-width:100%;font-size:9px!important;padding-inline:10px}#view-overview .typing-window{max-width:calc(100vw - 115px)}}
 @media(prefers-reduced-motion:reduce){#view-overview .hero-copy:before{animation:none!important;transform:scale(1.04)!important;will-change:auto!important}#view-overview .typing-pulse circle,#view-overview .typing-cursor,.app-header .brand-grid path,#view-overview .hero-circuit path{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#view-overview .typing-role{transition:none!important}#view-overview .hero-request-card{animation:none!important}}
+
+/* Final motion compositing: keep pointer parallax independent from Ken Burns. */
+#view-overview .hero-copy:before{transform:translate3d(var(--hero-parallax-x,0px),var(--hero-parallax-y,0px),0);scale:1.04}
+@keyframes nairobi-kenburns{0%{scale:1.04;translate:0 0}100%{scale:1.13;translate:-2.5% -1.5%}}
+.app-header .brand-grid path{stroke-dasharray:30;stroke-dashoffset:30}
+.app-header .brand-grid path:nth-child(2),.app-header .brand-grid path:nth-child(3){stroke:#FF4800}
+@media(min-width:1041px) and (max-width:1180px){.header-call{display:none!important}.header-chat{display:inline-flex!important}.app-header .nav{gap:7px!important}.workspace-tabs{min-width:340px!important;flex-basis:340px!important}.workspace-tabs [role=tab]{padding-inline:5px!important;font-size:8.5px!important}.header-actions{gap:4px!important}.header-chat{padding-inline:8px!important;font-size:8px!important}.header-till{padding-inline:8px!important}}
