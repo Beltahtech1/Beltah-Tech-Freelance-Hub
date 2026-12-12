@@ -1217,3 +1217,5 @@ a:hover{color:#FF805C}
  #view-overview:before{animation:none!important;transform:scale(1.015)!important}
  .site-footer .footer-icon-link{transition:none!important}
 }
+
+.selected-service-summary>span:nth-of-type(2){color:#B8C0CC;font:500 11px/1.4 Inter,sans-serif}
