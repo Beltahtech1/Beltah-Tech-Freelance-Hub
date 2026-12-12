@@ -1353,3 +1353,7 @@ img,svg,video,canvas{max-width:100%}
 .app-header .brand{gap:0!important}
 @media(max-width:760px){.app-header .brand-logo-full{width:164px!important;max-height:43px!important}}
 @media(max-width:390px){.app-header .brand-logo-full{width:148px!important;max-height:40px!important}}
+
+
+/* Homepage hero: remove the blinking typing caret completely. */
+#view-overview .typing-cursor{display:none!important;animation:none!important;opacity:0!important}
