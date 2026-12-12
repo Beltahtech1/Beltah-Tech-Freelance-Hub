@@ -848,3 +848,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top .btn,.top .btn:hover{background:#FF4800!important;border-color:#FF4800!important;color:#fff!important}
 .top .menu{background:#232730!important;color:#fff!important}
 .hero-view-dots{display:flex;gap:7px;margin-top:22px}.hero-view-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.hero-view-dots span.active{width:20px;border-radius:9px;background:#FF4800}
+
+#view-contact .contactgrid{grid-template-columns:minmax(0,1fr)!important}#view-contact .contactpanel{max-width:900px}
