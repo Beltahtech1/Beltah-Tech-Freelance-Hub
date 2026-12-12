@@ -161,7 +161,7 @@ select option{background:#121417;color:#F3F4F6}
 <main id="home" class="app-main"><div class="workspace-view is-active" id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
 <div class="container hero"><div class="hero-copy">
 <div class="trust-pill">NAIROBI, KENYA <span aria-hidden="true">/</span> DIGITAL &amp; FREELANCE PARTNER</div>
-<div class="hero-badge typing-capability"><span class="typing-label">WHAT WE DO</span><span class="typing-window"><span class="typing-role" aria-live="polite">Web Development &amp; Custom Digital Portals</span><svg class="typing-cursor" viewBox="0 0 5 20" aria-hidden="true"><rect x="1" y="2" width="2.5" height="16" rx="1"/></svg></span></div>
+<div class="hero-badge typing-capability"><span class="typing-label">WHAT WE DO</span><span class="typing-window"><span class="typing-role" aria-live="polite">Web Development &amp; Custom Digital Portals</span></span></div>
 <h1><span class="gradient-words">Beltah Tech</span><br><span class="hero-title-light">Freelance Hub</span></h1><svg class="hero-circuit" viewBox="0 0 390 18" preserveAspectRatio="none" aria-hidden="true"><path d="M1 9H110l9-6h35l8 6h70l8-5h40l8 5h100" /></svg>
 <p>Digital services, practical technology and remote-work support to help you move from an idea to the next step.</p>
 <div class="trustline"><span>Remote Work Setup</span><span>Professional Services</span><span>Secure Payments</span><span>Expert Support</span></div>
@@ -366,9 +366,9 @@ if(incomingService){
 document.getElementById('changeSelectedService')?.addEventListener('click',()=>{
  window.location.href='services.html?category='+encodeURIComponent(activeCategoryKey);
 });
-document.querySelectorAll('[data-footer-view]').forEach(link=>link.addEventListener('click',()=>{switchWorkspace(link.dataset.footerView);document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'})}));
-document.querySelectorAll('#workspaceTabs [data-view]').forEach((tab,index,all)=>{tab.addEventListener('click',()=>switchWorkspace(tab.dataset.view));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(index+(e.key==='ArrowRight'?1:all.length-1))%all.length;all[next].focus();all[next].click()}})});
-document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();switchWorkspace(link.dataset.viewLink)}));
+document.querySelectorAll('[data-footer-view]').forEach(link=>link.addEventListener('click',()=>{if(link.dataset.footerView==='services'){window.location.href='services.html';return;}switchWorkspace(link.dataset.footerView);document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'})}));
+document.querySelectorAll('#workspaceTabs [data-view]').forEach((tab,index,all)=>{tab.addEventListener('click',()=>{if(tab.dataset.view==='services'){window.location.href='services.html';return;}switchWorkspace(tab.dataset.view)});tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(index+(e.key==='ArrowRight'?1:all.length-1))%all.length;all[next].focus();all[next].click()}})});
+document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(link.dataset.viewLink==='services'){window.location.href='services.html';return;}switchWorkspace(link.dataset.viewLink)}));
 document.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',()=>switchWorkspace('project')));
 function setProjectService(serviceName,category,categoryKey='remote'){
  activeCategoryKey=categoryKey||'remote';
@@ -380,7 +380,7 @@ function setProjectService(serviceName,category,categoryKey='remote'){
  document.getElementById('view-project')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('[data-home-service]').forEach(button=>button.addEventListener('click',()=>{
- setProjectService(button.dataset.homeName,button.dataset.homeCategory,button.dataset.homeService);
+ window.location.href='services.html?category='+encodeURIComponent(button.dataset.homeService);
 }));
 
 document.querySelectorAll('.service-tile').forEach(tile=>tile.addEventListener('click',()=>{const key=tile.dataset.service;window.location.href='services.html?category='+encodeURIComponent(key)+'&service='+encodeURIComponent(tile.querySelector('b')?.textContent.trim()||key)}));
