@@ -1021,3 +1021,37 @@ html,body{background:var(--bt-obsidian)}
 
 /* Keep the homepage masthead focused: all useful contact actions now live in the main nav. */
 body:has(.app-header)>.topline{display:none!important}
+
+
+/* === Nairobi hero motion refinement === */
+:root{--bt-orange:#FF4800}
+#view-overview .hero:before{content:none!important;background:none!important}
+#view-overview .hero-copy{isolation:isolate;overflow:hidden;padding:30px 28px 26px;border:1px solid rgba(255,255,255,.075);border-radius:22px;background:rgba(15,17,21,.24);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+#view-overview .hero-copy:before{content:"";position:absolute;z-index:-2;inset:-5%;pointer-events:none;background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Nairobi_night_skyline_at_dusk_.jpg/1280px-Nairobi_night_skyline_at_dusk_.jpg");background-size:cover;background-position:center 54%;background-repeat:no-repeat;filter:saturate(.82) contrast(1.08);transform:scale(1.04) translate3d(var(--hero-parallax-x,0px),var(--hero-parallax-y,0px),0);transform-origin:center;will-change:transform;animation:nairobi-kenburns 24s ease-in-out infinite alternate}
+#view-overview .hero-copy:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,17,21,.78) 0%,rgba(15,17,21,.62) 50%,rgba(15,17,21,.92) 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.38)}
+@keyframes nairobi-kenburns{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.13) translate3d(-2.5%,-1.5%,0)}}
+#view-overview .hero-copy .trust-pill,#view-overview .hero-copy .hero-badge,#view-overview .hero-copy h1,#view-overview .hero-copy .hero-circuit,#view-overview .hero-copy>p,#view-overview .hero-copy .trustline,#view-overview .hero-copy .heroactions,#view-overview .hero-copy .hero-view-dots{position:relative;z-index:1}
+#view-overview .hero-copy:has(.typing-capability):after{background:linear-gradient(180deg,rgba(15,17,21,.78) 0%,rgba(15,17,21,.62) 50%,rgba(15,17,21,.92) 100%),radial-gradient(ellipse at 76% 22%,rgba(255,72,0,.13),transparent 38%)}
+#view-overview .hero-copy .typing-capability{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:34px;margin:15px 0 0;padding:7px 14px;border:1px solid rgba(255,72,0,.3);border-radius:999px;background:rgba(22,26,34,.92);color:#F4F6F8!important;font:600 10px/1.2 Inter,sans-serif!important;letter-spacing:.015em;backdrop-filter:blur(12px);box-shadow:0 8px 25px rgba(0,0,0,.18)}
+#view-overview .typing-pulse{width:31px;height:18px;flex:0 0 31px;overflow:visible;fill:#FF4800}
+#view-overview .typing-pulse circle{animation:typing-dot 1.15s ease-in-out infinite}
+#view-overview .typing-pulse circle:nth-child(2){animation-delay:.16s}#view-overview .typing-pulse circle:nth-child(3){animation-delay:.32s}
+@keyframes typing-dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+#view-overview .typing-window{display:inline-flex;align-items:center;min-width:0;overflow:hidden;white-space:nowrap}
+#view-overview .typing-role{display:inline-block;max-width:100%;color:#F4F6F8;transition:opacity .22s ease,transform .22s ease; text-overflow:ellipsis;overflow:hidden}
+#view-overview .typing-role.is-changing{opacity:0;transform:translateY(5px)}
+#view-overview .typing-cursor{width:5px;height:17px;flex:0 0 5px;margin-left:5px;fill:#FF4800;animation:typing-caret 1s step-end infinite}
+@keyframes typing-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+#view-overview .hero-circuit{display:block;width:min(390px,92%);height:18px;margin:-8px 0 4px;overflow:visible}
+#view-overview .hero-circuit path{fill:none;stroke:#FF4800;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:circuit-draw 1.8s cubic-bezier(.2,.7,.2,1) .35s forwards;filter:drop-shadow(0 0 4px rgba(255,72,0,.45))}
+@keyframes circuit-draw{to{stroke-dashoffset:0}}
+.app-header .brand-grid{display:block!important;width:17px!important;height:17px!important;overflow:visible;fill:none;stroke:#AAB4C2;stroke-width:1.35;stroke-linejoin:round}
+.app-header .brand-grid path{stroke-dasharray:90;stroke-dashoffset:90;animation:brand-grid-draw 1.7s ease .15s forwards}
+.app-header .brand-grid path:nth-child(2),.app-header .brand-grid path:nth-child(3){stroke:#FF4800}
+@keyframes brand-grid-draw{to{stroke-dashoffset:0}}
+#view-overview .hero-request-card{animation:none!important;transform:none!important}
+#view-overview .field input:focus,#view-overview .field select:focus,#view-overview .field textarea:focus{transform:none!important}
+#view-overview .hero-request-card,#view-overview .hero-request-card *{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){#view-overview .hero-copy:before{transition:filter .3s ease}#view-overview .hero-copy:hover:before{filter:saturate(.92) contrast(1.1)}}
+@media(max-width:760px){#view-overview .hero-copy{padding:23px 18px 22px;border-radius:17px}#view-overview .hero-copy .typing-capability{max-width:100%;font-size:9px!important;padding-inline:10px}#view-overview .typing-window{max-width:calc(100vw - 115px)}}
+@media(prefers-reduced-motion:reduce){#view-overview .hero-copy:before{animation:none!important;transform:scale(1.04)!important;will-change:auto!important}#view-overview .typing-pulse circle,#view-overview .typing-cursor,.app-header .brand-grid path,#view-overview .hero-circuit path{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}#view-overview .typing-role{transition:none!important}#view-overview .hero-request-card{animation:none!important}}
