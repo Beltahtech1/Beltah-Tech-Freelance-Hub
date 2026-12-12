@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 299 73" role="img" aria-labelledby="title desc">
+<title id="title">Beltah Tech Freelance Hub</title>
+<desc id="desc">Beltah Tech logo with a nine-dot digital mark, an outlined B monogram, and the Freelance Hub wordmark.</desc>
+<rect x="1" y="9" width="28" height="28" rx="8" fill="#FFF8F5"/>
+<g fill="#FF4800"><circle cx="9" cy="17" r="2.1"/><circle cx="15" cy="17" r="2.1"/><circle cx="21" cy="17" r="2.1"/><circle cx="9" cy="23" r="2.1"/><circle cx="15" cy="23" r="2.1"/><circle cx="21" cy="23" r="2.1"/><circle cx="9" cy="29" r="2.1"/><circle cx="15" cy="29" r="2.1"/><circle cx="21" cy="29" r="2.1"/></g>
+<rect x="39" y="3" width="38" height="38" rx="10" fill="#211B1A" stroke="#FF4800" stroke-width="1"/>
+<text x="58" y="29" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="800" text-anchor="middle">B</text>
+<text x="87" y="17" fill="#F8FAFC" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing=".15">BELTAH TECH</text>
+<text x="87" y="31" fill="#9CA3AF" font-family="Arial,Helvetica,sans-serif" font-size="7.4" font-weight="700" letter-spacing="1.45">FREELANCE HUB</text>
+</svg>
