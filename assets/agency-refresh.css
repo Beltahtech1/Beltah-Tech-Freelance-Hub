@@ -1221,3 +1221,41 @@ a:hover{color:#FF805C}
 .selected-service-summary>span:nth-of-type(2){color:#B8C0CC;font:500 11px/1.4 Inter,sans-serif}
 
 .workspace-view[hidden]{display:none!important}
+
+
+/* Homepage conversion layout: featured services, benefits and clear process */
+#view-overview{display:block!important}
+#view-overview>.hero.container{position:relative;z-index:1}
+#view-overview .home-section{position:relative;padding:clamp(58px,7vw,92px) 24px!important;background:#0F1115!important;border-top:1px solid rgba(255,255,255,.08)}
+#view-overview .home-section-inner{width:min(1160px,100%);margin:0 auto}
+#view-overview .home-section-heading{max-width:720px;margin:0 0 30px}
+#view-overview .home-eyebrow{display:inline-block;margin-bottom:12px;color:#FF805C;font:700 10px/1.4 Inter,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+#view-overview .home-section h2,#view-overview .home-cta h2{margin:0 0 12px;color:#F8FAFC;font:700 clamp(27px,3.4vw,42px)/1.12 Inter,sans-serif;letter-spacing:-.04em}
+#view-overview .home-section-heading>p,#view-overview .home-lead{margin:0;color:#AEB7C4;font-size:14px;line-height:1.75}
+#view-overview .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#view-overview .featured-card{position:relative;display:flex;min-height:208px;flex-direction:column;align-items:flex-start;gap:11px;padding:22px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:#161A22;color:#F8FAFC;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .2s ease,background .2s ease}
+#view-overview .featured-card:hover,#view-overview .featured-card:focus-visible{transform:translateY(-3px);border-color:rgba(255,72,0,.7);background:#1B202A;outline:none}
+#view-overview .featured-index{color:#FF805C;font:700 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.08em}
+#view-overview .featured-card strong{font:700 17px/1.3 Inter,sans-serif}
+#view-overview .featured-card>span:nth-of-type(2){color:#AEB7C4;font-size:12px;line-height:1.65}
+#view-overview .featured-card em{display:flex;align-items:center;gap:8px;margin-top:auto;color:#FF805C;font-size:11px;font-style:normal;font-weight:700}
+#view-overview .featured-card em b{font-size:16px}
+#view-overview .home-section-action{display:flex;justify-content:center;margin-top:26px}
+#view-overview .home-two-col{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(32px,7vw,90px)}
+#view-overview .home-why{background:#121720!important}
+#view-overview .benefit-list{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.10)}
+#view-overview .benefit-list article{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+#view-overview .benefit-list article>span,.process-grid article>span{color:#FF805C;font:700 11px/1.4 'JetBrains Mono',monospace}
+#view-overview .benefit-list h3,#view-overview .process-grid h3{margin:0 0 5px;color:#F8FAFC;font:700 15px/1.4 Inter,sans-serif}
+#view-overview .benefit-list p,#view-overview .process-grid p{margin:0;color:#AEB7C4;font-size:12px;line-height:1.7}
+#view-overview .process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#view-overview .process-grid article{min-height:174px;padding:20px;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:#161A22}
+#view-overview .process-grid h3{margin-top:22px}
+#view-overview .home-cta{padding:42px 24px;background:#161A22;border-top:1px solid rgba(255,255,255,.10)}
+#view-overview .home-cta-inner{width:min(1160px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+#view-overview .home-cta p{margin:0;color:#AEB7C4;font-size:13px}
+#view-overview .home-cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+#view-overview .home-cta .btn.outline{border-color:rgba(255,255,255,.22)!important;color:#F8FAFC!important}
+@media(max-width:900px){#view-overview .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#view-overview .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#view-overview .home-two-col{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){#view-overview .home-section{padding:54px 16px!important}#view-overview .featured-grid,#view-overview .process-grid{grid-template-columns:1fr}#view-overview .featured-card{min-height:174px;padding:19px}#view-overview .process-grid article{min-height:145px}#view-overview .home-cta{padding:34px 18px}#view-overview .home-cta-inner{align-items:flex-start;flex-direction:column}#view-overview .home-cta-actions{width:100%}#view-overview .home-cta-actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){#view-overview .featured-card{transition:none!important}}
