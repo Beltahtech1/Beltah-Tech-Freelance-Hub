@@ -1219,3 +1219,5 @@ a:hover{color:#FF805C}
 }
 
 .selected-service-summary>span:nth-of-type(2){color:#B8C0CC;font:500 11px/1.4 Inter,sans-serif}
+
+.workspace-view[hidden]{display:none!important}
