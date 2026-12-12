@@ -259,7 +259,8 @@ function brandDomain(label,url,kind){
   if(/ai|remote work/.test(s))return BRAND_DOMAINS.chatgpt;
   try{return new URL(url).hostname.replace(/^www\./,'')}catch{return BRAND_DOMAINS.google}
 }
-function logoEscape(value){return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}\nfunction brandLogo(label,url,kind=''){
+function logoEscape(value){return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function brandLogo(label,url,kind=''){
   const domain=brandDomain(label,url,kind);
   const special=/^sha\.go\.ke$/.test(domain)?BRAND_LOGOS.sha:'';
   const src=special||'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128';
