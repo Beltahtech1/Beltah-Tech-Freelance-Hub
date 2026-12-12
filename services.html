@@ -132,7 +132,7 @@ const BRAND_DOMAINS={
   google:'google.com',ecitizen:'ecitizen.go.ke'
 };
 const BRAND_LOGOS={
-  sha:'https://upload.wikimedia.org/wikipedia/commons/7/7a/Social_Health_Authority.jpg'
+  sha:'https://upload.wikimedia.org/wikipedia/commons/4/4c/Social_Health_Authority.jpg'
 };
 function brandDomain(label,url,kind){
   const s=(String(label||'')+' '+String(kind||'')).toLowerCase();
@@ -153,7 +153,7 @@ function brandDomain(label,url,kind){
   if(/ai|remote work/.test(s))return BRAND_DOMAINS.chatgpt;
   try{return new URL(url).hostname.replace(/^www\./,'')}catch{return BRAND_DOMAINS.google}
 }
-function logoEscape(value){return String(value||'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]))}\nfunction brandLogo(label,url,kind=''){
+function logoEscape(value){return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}\nfunction brandLogo(label,url,kind=''){
   const domain=brandDomain(label,url,kind);
   const special=/^sha\.go\.ke$/.test(domain)?BRAND_LOGOS.sha:'';
   const src=special||'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128';
