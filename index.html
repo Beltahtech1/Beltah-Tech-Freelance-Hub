@@ -166,6 +166,45 @@ select option{background:#121417;color:#F3F4F6}
 
 </div>
 </div>
+
+<section class="home-section home-featured" aria-labelledby="featured-title">
+ <div class="home-section-inner">
+  <div class="home-section-heading"><span class="home-eyebrow">WHAT WE CAN HELP WITH</span><h2 id="featured-title">Practical services for your next move.</h2><p>Choose a service area to see what is included, what to prepare and how to get started.</p></div>
+  <div class="featured-grid">
+   <button class="featured-card" type="button" data-home-service="remote" data-home-name="Remote Work & AI Platform Guidance" data-home-category="Remote Freelancing"><span class="featured-index">01</span><strong>Remote Work & AI Platforms</strong><span>Platform guidance, applications, profiles and assessments.</span><em>Explore service <b>→</b></em></button>
+   <button class="featured-card" type="button" data-home-service="web" data-home-name="Web Development" data-home-category="Web Development"><span class="featured-index">02</span><strong>Web Development</strong><span>Business websites, landing pages and custom digital portals.</span><em>Explore service <b>→</b></em></button>
+   <button class="featured-card" type="button" data-home-service="cv" data-home-name="CV & Job Applications" data-home-category="CV & Job Applications"><span class="featured-index">03</span><strong>CVs & Job Applications</strong><span>Professional CVs, ATS-focused documents and application support.</span><em>Explore service <b>→</b></em></button>
+   <button class="featured-card" type="button" data-home-service="whatsapp" data-home-name="WhatsApp Business Setup" data-home-category="WhatsApp Business"><span class="featured-index">04</span><strong>WhatsApp Business</strong><span>Business profiles, catalogues and customer communication setup.</span><em>Explore service <b>→</b></em></button>
+   <button class="featured-card" type="button" data-home-service="documents" data-home-name="Documents & Transcription" data-home-category="Documents & Transcription"><span class="featured-index">05</span><strong>Documents & Transcription</strong><span>Typing, PDF formatting, document preparation and transcription.</span><em>Explore service <b>→</b></em></button>
+   <button class="featured-card" type="button" data-home-service="design" data-home-name="Graphic Design & Branding" data-home-category="Graphic Design"><span class="featured-index">06</span><strong>Graphic Design & Branding</strong><span>Posters, social media creatives and visual identity materials.</span><em>Explore service <b>→</b></em></button>
+  </div>
+  <div class="home-section-action"><button class="btn outline" type="button" data-view-link="services">View All Services <span aria-hidden="true">→</span></button></div>
+ </div>
+</section>
+<section class="home-section home-why" aria-labelledby="why-title">
+ <div class="home-section-inner home-two-col">
+  <div><span class="home-eyebrow">WHY BELTAH TECH</span><h2 id="why-title">Clear guidance. Practical delivery. Direct communication.</h2><p class="home-lead">Get help understanding the work, preparing the right information and moving through the next step with a clear point of contact.</p></div>
+  <div class="benefit-list">
+   <article><span>01</span><div><h3>Practical support</h3><p>Focused assistance based on the service you choose and the requirements you share.</p></div></article>
+   <article><span>02</span><div><h3>Clear process</h3><p>Understand what is included, what you need to provide and what happens next.</p></div></article>
+   <article><span>03</span><div><h3>Direct communication</h3><p>Discuss your request and confirm the scope before any payment is made.</p></div></article>
+  </div>
+ </div>
+</section>
+<section class="home-section home-process" aria-labelledby="process-title">
+ <div class="home-section-inner">
+  <div class="home-section-heading"><span class="home-eyebrow">A SIMPLE PROCESS</span><h2 id="process-title">From selection to support in four steps.</h2><p>Know what happens after you choose a service.</p></div>
+  <div class="process-grid">
+   <article><span>01</span><h3>Select a service</h3><p>Explore the service menu and choose the area you need help with.</p></article>
+   <article><span>02</span><h3>Share your details</h3><p>Complete the short request form with your contact details and requirements.</p></article>
+   <article><span>03</span><h3>Confirm the scope</h3><p>Discuss the request, deliverables and any applicable charges before proceeding.</p></article>
+   <article><span>04</span><h3>Get assistance</h3><p>Once the details are agreed, work can move forward with clear communication.</p></article>
+  </div>
+ </div>
+</section>
+<section class="home-cta" aria-labelledby="home-cta-title">
+ <div class="home-cta-inner"><div><span class="home-eyebrow">READY WHEN YOU ARE</span><h2 id="home-cta-title">Have a project or task in mind?</h2><p>Tell us what you need. We will help clarify the next step.</p></div><div class="home-cta-actions"><button class="btn" type="button" data-open-project>Start a Project</button><button class="btn outline" type="button" data-view-link="contact">FAQ & Contact</button></div></div>
+</section>
 </div><div class="workspace-view" id="view-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0"><section id="services"><div class="container"><div class="sectionhead reveal"><div class="kicker">Explore our services</div><h2>Choose a service to explore the full service menu.</h2><p>Open a category to see available services, requirements, official links and request a quote.</p></div>
 <div class="service-browse"><input id="serviceSearch" type="search" placeholder="Search services..." aria-label="Search services"><div class="service-filter-pills" role="group" aria-label="Filter services"><button type="button" data-service-filter="all" class="active">All services</button><button type="button" data-service-filter="tech">Web & Tech</button><button type="button" data-service-filter="career">Career</button><button type="button" data-service-filter="docs">Documents</button><button type="button" data-service-filter="business">Business</button></div></div><div class="service-picker" id="servicePicker">
 <button class="service-tile" data-service="remote"><span>AI</span><b>Remote work & AI platforms</b><small>Applications, profiles, assessments</small><em>View services &rarr;</em></button>
@@ -315,19 +354,32 @@ function switchWorkspace(name){document.querySelectorAll('.workspace-view').forE
 const incomingRequestParams=new URLSearchParams(window.location.search);
 const incomingService=incomingRequestParams.get('service');
 const incomingCategory=incomingRequestParams.get('category');
-const incomingCategoryKey=incomingRequestParams.get('categoryKey')||'remote';
+let activeCategoryKey=incomingRequestParams.get('categoryKey')||'remote';
 if(incomingService){
  document.getElementById('projectSelectedService').textContent=incomingService;
  document.getElementById('projectSelectedCategory').textContent=incomingCategory||'General enquiry';
  switchWorkspace('project');
 }
 document.getElementById('changeSelectedService')?.addEventListener('click',()=>{
- window.location.href='services.html?category='+encodeURIComponent(incomingCategoryKey);
+ window.location.href='services.html?category='+encodeURIComponent(activeCategoryKey);
 });
 document.querySelectorAll('[data-footer-view]').forEach(link=>link.addEventListener('click',()=>{switchWorkspace(link.dataset.footerView);document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'})}));
 document.querySelectorAll('#workspaceTabs [data-view]').forEach((tab,index,all)=>{tab.addEventListener('click',()=>switchWorkspace(tab.dataset.view));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(index+(e.key==='ArrowRight'?1:all.length-1))%all.length;all[next].focus();all[next].click()}})});
 document.querySelectorAll('[data-view-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();switchWorkspace(link.dataset.viewLink)}));
 document.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',()=>switchWorkspace('project')));
+function setProjectService(serviceName,category,categoryKey='remote'){
+ activeCategoryKey=categoryKey||'remote';
+ const nameNode=document.getElementById('projectSelectedService');
+ const categoryNode=document.getElementById('projectSelectedCategory');
+ if(nameNode)nameNode.textContent=serviceName||'General service enquiry';
+ if(categoryNode)categoryNode.textContent=category||'General enquiry';
+ switchWorkspace('project');
+ document.getElementById('view-project')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-home-service]').forEach(button=>button.addEventListener('click',()=>{
+ setProjectService(button.dataset.homeName,button.dataset.homeCategory,button.dataset.homeService);
+}));
+
 document.querySelectorAll('.service-tile').forEach(tile=>tile.addEventListener('click',()=>{const key=tile.dataset.service;window.location.href='services.html?category='+encodeURIComponent(key)+'&service='+encodeURIComponent(tile.querySelector('b')?.textContent.trim()||key)}));
 
 let cityFrame=false;window.addEventListener('scroll',()=>{if(cityFrame)return;cityFrame=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--city-shift',Math.min(window.scrollY*.075,180)+'px');cityFrame=false})},{passive:true});
