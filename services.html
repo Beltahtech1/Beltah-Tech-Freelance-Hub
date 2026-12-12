@@ -122,12 +122,11 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function request(service){
  selected=service;
  const category=data[current]?.title||'General enquiry';
- const params=new URLSearchParams(location.search);params.set('category',current);params.set('service',service);
- history.replaceState(null,'','?'+params.toString());
- $('requestTitle').textContent='Request this service';
- $('requestHelp').textContent='Share your contact details and any extra notes so we can follow up.';
- $('selectedServiceName').textContent=service;$('selectedServiceCategory').textContent=category;
- $('requestBox').classList.remove('hidden');$('requestBox').scrollIntoView({behavior:'smooth',block:'start'});
+ const target=new URL('/',window.location.origin);
+ target.searchParams.set('service',service);
+ target.searchParams.set('category',category);
+ target.searchParams.set('categoryKey',current);
+ window.location.href=target.toString();
 }
 function guide(key){const g=gov[key];if(!g)return;$('guide').classList.remove('hidden');$('guideTitle').textContent=g.title;$('guideBody').innerHTML='<b>What you should prepare:</b><ul>'+g.req.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>'+esc(g.note)+'</p><div class="links">'+g.links.map(x=>'<a target="_blank" rel="noopener" href="'+x[1]+'">'+esc(x[0])+' </a>').join('')+'</div><button class="btn" type="button" onclick="request('+JSON.stringify(g.title).replace(/"/g,'&quot;')+')">Request assistance </button>';$('guide').scrollIntoView({behavior:'smooth',block:'nearest'});}
 
@@ -190,7 +189,7 @@ $('nextCategory').href='services.html?category='+nextKey;$('nextCategory').textC
 $('catalogue').querySelectorAll('[data-support]').forEach(b=>b.addEventListener('click',()=>request(b.dataset.support)));$('catalogue').querySelectorAll('[data-gov]').forEach(b=>b.addEventListener('click',()=>guide(b.dataset.gov)));$('catalogue').querySelectorAll('input[name="bundle"]').forEach(b=>b.addEventListener('change',()=>{selected=b.value}));}
 document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','?category='+b.dataset.cat);render(b.dataset.cat);addContactBrandMarks()}));
 $('requestForm').addEventListener('submit',e=>{e.preventDefault();const lines=['Hello Beltah Tech, I would like to request a service.','Service: '+selected,'Category: '+data[current].title,'Name: '+$('fullName').value,'Email: '+$('email').value,'Phone: '+$('phone').value,'Additional Details: '+($('extra').value.trim()||'None provided')];const msg=lines.join('\n');window.open('https://wa.me/254114141192?text='+encodeURIComponent(msg),'_blank','noopener')});
-$('year').textContent=new Date().getFullYear();const params=new URLSearchParams(location.search);const cat=params.get('category')||'remote';render(cat);addContactBrandMarks();const initialService=params.get('service');if(initialService){request(initialService)}else if(params.has('category')){request(data[cat]?.title||'General service enquiry')}
+$('year').textContent=new Date().getFullYear();const params=new URLSearchParams(location.search);const cat=params.get('category')||'remote';render(cat);addContactBrandMarks();const initialService=params.get('service');if(initialService){request(initialService)}
 const servicesMenu=document.getElementById('servicesMenu'),servicesNav=document.getElementById('servicesNav');if(servicesMenu&&servicesNav){servicesMenu.addEventListener('click',()=>{const opened=servicesNav.classList.toggle('open');servicesMenu.setAttribute('aria-expanded',String(opened))});servicesNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>servicesNav.classList.remove('open')))}
 function copyTill(button){const value='7968544',status=button.closest('.trust-paybar')?.querySelector('.copy-status')||document.querySelector('.mobile-copy-status');const done=()=>{if(status){status.textContent='Copied!';status.classList.add('is-copied');setTimeout(()=>{status.textContent='';status.classList.remove('is-copied')},1800)}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(()=>fallbackCopy(value,done))}else fallbackCopy(value,done)}function fallbackCopy(value,done){const area=document.createElement('textarea');area.value=value;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');done()}finally{area.remove()}}document.querySelectorAll('[data-copy-till]').forEach(button=>button.addEventListener('click',()=>copyTill(button)));
 if('IntersectionObserver' in window){const revealEls=document.querySelectorAll('.hero,.side,.content,.service,.box,.trust-paybar');revealEls.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*65+'ms'});const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});revealEls.forEach(el=>revealObserver.observe(el));}else{document.querySelectorAll('.hero,.side,.content,.service,.box,.trust-paybar').forEach(el=>el.classList.add('visible'));}
