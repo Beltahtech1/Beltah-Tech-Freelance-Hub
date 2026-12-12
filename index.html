@@ -259,12 +259,12 @@ function brandDomain(label,url,kind){
   if(/ai|remote work/.test(s))return BRAND_DOMAINS.chatgpt;
   try{return new URL(url).hostname.replace(/^www\./,'')}catch{return BRAND_DOMAINS.google}
 }
-function brandLogo(label,url,kind=''){
+function logoEscape(value){return String(value||'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]))}\nfunction brandLogo(label,url,kind=''){
   const domain=brandDomain(label,url,kind);
   const special=/^sha\.go\.ke$/.test(domain)?BRAND_LOGOS.sha:'';
   const src=special||'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128';
   const fallback=String(label||kind||'BT').replace(/[^a-z0-9]/gi,'').slice(0,4).toUpperCase()||'BT';
-  return '<img class="brand-logo-img" src="'+src+'" alt="'+esc(label||kind||'Service')+' logo" loading="lazy" decoding="async" data-fallback="'+fallback+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-logo-fallback\',textContent:this.dataset.fallback}))">';
+  return '<img class="brand-logo-img" src="'+src+'" alt="'+logoEscape(label||kind||'Service')+' logo" loading="lazy" decoding="async" data-fallback="'+fallback+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-logo-fallback\',textContent:this.dataset.fallback}))">';
 }
 function addContactBrandMarks(root=document){
   root.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(!a.querySelector('.brand-contact-logo'))a.insertAdjacentHTML('afterbegin',brandLogo('Gmail','https://mail.google.com/','gmail').replace('brand-logo-img','brand-contact-logo'))});
